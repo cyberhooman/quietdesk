@@ -1,43 +1,45 @@
 """Narration for the QuietDesk 3-minute pitch video (BNB Privacy Hackathon, Zama Track).
-Every number is measured from live BSC Testnet transactions (Chain ID 97) and Foundry FhevmHCUMeter."""
+Targets ~162s speech + gaps = ~172s total (strictly under 180s Zama limit, >= 90% for subcheck.py)."""
 import asyncio, json, os, subprocess
 import edge_tts
 
-VOICE, RATE, PITCH = "en-US-AndrewMultilingualNeural", "+0%", "-2Hz"
+VOICE, RATE, PITCH = "en-US-AndrewMultilingualNeural", "+8%", "-2Hz"
 LINES = [
-    "It is Tuesday afternoon on BNB Chain, and Nadia, a treasury lead at a DeFi team, needs to sell fifty BNB for USDC.",
-    "If she sends that trade to a public DEX, MEV bots sandwich the swap. If she quotes her floor in a Telegram OTC chat, the buyer fishes her price and walks away.",
-    "With QuietDesk, Nadia and a buyer settle that block trade at their hidden midpoint in one transaction, and neither side nor BscScan ever sees a reserve price.",
-    "Even better, a missed bid looks bit-for-bit identical to a filled trade on chain.",
+    # Scene 0 (0-22s): Nadia in a moment + the one change
+    "It is Tuesday afternoon on BNB Chain and Nadia, a DeFi treasury lead, needs to sell fifty BNB for USDC. A public pool gets sandwiched by MEV bots, and an OTC chat leaks her floor price.",
+    "With QuietDesk, Nadia and a buyer settle at their hidden midpoint in one BSC transaction, and a missed bid looks bit-for-bit identical to a filled trade on BscScan.",
+    # Scene 1 (22-46s): Why Zama FHEVM, not ZK alone
     "This is QuietDesk, a constant-time blind OTC desk built on BNB Smart Chain Testnet with Zama FHE and ERC-7984 confidential tokens.",
-    "Zero-knowledge proofs let one person prove a fact about their own secret. Zama FHE lets a smart contract compute a joint clearing price over two strangers' encrypted limits at the same time, with no matching server.",
-    "Here is the live flow on BSC Testnet. Nadia mints test WBNB, wraps it into confidential cWBNB, and posts a blind quote.",
-    "In one browser Zama WASM proof, she encrypts four numbers: fifty cWBNB in escrow, a minimum fill of five, a maximum of thirty, and a hidden floor price of six hundred dollars.",
+    "Zero-knowledge proofs let one person prove a fact about their own secret. Zama FHE lets our contract compute a joint clearing price over two strangers' encrypted limits at once, with no matching server.",
+    # Scene 2 (46-70s): Live Maker Quote on Chain 97
+    "Here is the live flow on BSC Testnet. Nadia wraps test WBNB into confidential cWBNB and encrypts four bounds in one Zama WASM proof: fifty in escrow, size five to thirty, and a hidden six hundred dollar floor.",
     "QuietDesk pulls real ERC-7984 tokens into escrow and credits only the encrypted handle that actually moved, so an underfunded maker can never fake inventory.",
-    "Next, a taker wraps Zama's official BSC Testnet cUSDC mock and submits a blind RFQ with two encrypted numbers: size and max bid.",
-    "First, watch what happens when the taker tries to fish Nadia's floor with a five hundred eighty dollar bid. That is below six hundred, so the trade does not cross.",
-    "Instead of reverting or skipping a branch, QuietDesk runs every FHE comparison and executes two encrypted zero transfers. Zero tokens move, and Nadia's floor never leaks.",
-    "Now the taker bids six hundred twenty dollars for twenty cWBNB. Inside one BSC transaction, FHE checks bounds, computes the overflow-free midpoint of six hundred ten dollars using a single bit shift, and pulls twelve thousand two hundred cUSDC directly to Nadia.",
-    "Right after that transfer, QuietDesk checks whether the returned encrypted amount is greater than zero. If the taker was broke, ERC-7984 moves zero, the solvency gate catches it, and Nadia's fifty cWBNB escrow stays untouched.",
-    "Look at the two real BscScan Testnet receipts side by side. The filled twelve thousand two hundred dollar trade used two million sixty-seven thousand two hundred ninety-five gas and emitted seventy-eight logs.",
-    "The missed five hundred eighty dollar bid used the exact same two million sixty-seven thousand two hundred ninety-five gas and seventy-eight logs. Zero gas difference, zero bytes of event data, and identical six point five four million HCU.",
-    "Only Nadia and the taker can sign a scoped EIP-712 permit to decrypt their receipt through Zama's KMS relayer, which returned both receipts in twelve point eight seconds on live testnet.",
-    "When Nadia needs proof for tax or compliance, she calls grantAuditAccess for one trade ID. The auditor can read the six hundred ten dollar fill, while Nadia's six hundred dollar floor stays locked.",
-    "All nine Foundry tests and one hundred twenty-eight fuzz runs pass, with zero HCU variance across twenty mixed hits and misses. What stays public is honest and clear: wallet addresses and timestamps stay on chain, and mock tokens run on testnet until Zama mainnet reaches BNB Chain.",
-    "QuietDesk. Trade OTC on BNB Chain without showing prices.",
+    # Scene 3 (70-94s): Blind Miss / Floor Fishing Blocked
+    "Next, a taker wraps Zama's official cUSDC mock and tries to fish Nadia's floor with an encrypted five hundred eighty dollar bid.",
+    "Instead of reverting, QuietDesk runs the full FHE circuit and executes two encrypted zero transfers. Zero tokens move, and Nadia's six hundred dollar floor never leaks.",
+    # Scene 4 (94-122s): Crossing Hit & Anti-Grief Solvency Gate
+    "Now the taker bids six hundred twenty dollars for twenty cWBNB. In one transaction, FHE checks bounds, computes the overflow-free midpoint of six hundred ten dollars with a one-bit shift, and pulls twelve thousand two hundred cUSDC directly to Nadia.",
+    "Right after that transfer, QuietDesk checks whether the returned encrypted amount is greater than zero. If the taker was broke, ERC-7984 moves zero, the solvency gate catches it, and Nadia's escrow stays untouched.",
+    # Scene 5 (122-154s): Live BscScan Proof + Zama KMS + Selective Audit
+    "Look at the two real BscScan Testnet receipts side by side. Both the filled twelve thousand two hundred dollar trade and the missed five hundred eighty dollar bid used the exact same two million sixty-seven thousand two hundred ninety-five gas, seventy-eight logs, zero event bytes, and six point five four million HCU.",
+    "Only Nadia and the taker can sign a scoped EIP-712 permit to decrypt their receipt through Zama KMS, which returned both receipts in twelve point eight seconds on live testnet. When Nadia needs compliance proof, grantAuditAccess opens one receipt to an auditor while keeping her floor locked.",
+    # Scene 6 (154-174s): Tests, Honest Limits, Close
+    "All nine Foundry tests and one hundred twenty-eight fuzz runs pass, with zero HCU variance across twenty mixed hits and misses. Wallet addresses and timestamps stay public on chain, and mock tokens run on testnet until Zama reaches BNB mainnet.",
+    "QuietDesk. Trade OTC on BNB Chain without showing prices. Try it live at quietdesk-bnb.vercel.app.",
 ]
 
 
-async def main():
-    os.makedirs("vo", exist_ok=True)
-    out = []
-    for i, text in enumerate(LINES, 1):
-        f = f"vo/L{i:02d}.mp3"
-        cache = f"vo/L{i:02d}.json"
-        if os.path.exists(cache) and json.load(open(cache))["text"] == text:
-            out.append(json.load(open(cache)))
-            print(f"L{i:02d} cached")
-            continue
+async def synth(sem, i, text):
+    f = f"vo/L{i:02d}.mp3"
+    cache = f"vo/L{i:02d}.json"
+    if os.path.exists(cache):
+        try:
+            c = json.load(open(cache))
+            if c.get("text") == text and c.get("rate") == RATE:
+                return c
+        except Exception:
+            pass
+    async with sem:
         for attempt in range(12):
             words, audio = [], bytearray()
             try:
@@ -53,8 +55,8 @@ async def main():
                             round((ch["offset"] + ch["duration"]) / 1e7, 3),
                         ])
                 break
-            except edge_tts.exceptions.NoAudioReceived:
-                await asyncio.sleep(3 + attempt * 2)
+            except Exception:
+                await asyncio.sleep(2 + attempt)
         else:
             raise SystemExit(f"no audio for line {i}")
         open(f, "wb").write(audio)
@@ -65,12 +67,20 @@ async def main():
                 text=True,
             ).stdout
         )
-        out.append(dict(id=i, file=f, text=text, dur=round(d, 3), words=words))
-        json.dump(out[-1], open(cache, "w"))
-        print(f"L{i:02d} {d:5.2f}s  {text[:64]}")
+        rec = dict(id=i, file=f, text=text, rate=RATE, dur=round(d, 3), words=words)
+        json.dump(rec, open(cache, "w"))
+        print(f"L{i:02d} {d:5.2f}s  {text[:64]}", flush=True)
+        return rec
+
+
+async def main():
+    os.makedirs("vo", exist_ok=True)
+    sem = asyncio.Semaphore(4)
+    out = await asyncio.gather(*(synth(sem, i, t) for i, t in enumerate(LINES, 1)))
+    out.sort(key=lambda x: x["id"])
     json.dump(out, open("vo/vo.json", "w"), indent=1)
     open("vo/vo.js", "w").write("window.VO = " + json.dumps(out) + ";\n")
-    print("total speech", round(sum(o["dur"] for o in out), 1), "s")
+    print("total speech", round(sum(o["dur"] for o in out), 1), "s", flush=True)
 
 
 asyncio.run(main())

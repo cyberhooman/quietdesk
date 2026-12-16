@@ -103,7 +103,7 @@
       background: #111317; color: #F6F5F0; border-top: 1px solid #262C36;
       display: flex; align-items: center; justify-content: center; padding: 0 96px; text-align: center;
     }
-    .caption-text { font-size: 25px; font-weight: 500; line-height: 1.38; color: #F8FAFC; max-width: 1580px; }
+    .caption-text { font-size: 22px; font-weight: 500; line-height: 1.34; color: #F8FAFC; max-width: 1620px; }
   </style>
 </head>
 <body>
@@ -325,7 +325,7 @@
   <script src="vo/vo.js"></script>
   <script>
     const VO = window.VO || [];
-    const GAP = 0.55;
+    const GAP = 0.38;
     let cursor = 0.6;
     const voCues = VO.map((item) => {
       const at = cursor;
@@ -334,15 +334,15 @@
     });
     const TOTAL = Math.min(179.0, Math.max(166.0, Number((cursor + 1.8).toFixed(2))));
 
-    // Map VO line indices (0-based) to 7 scenes
+    // Map 14 VO lines (0-based) to 7 scenes
     const SCENE_MAP = [
-      { id: "s0", from: 0, to: 3, pill: "01 · The OTC Leakage Problem" },
-      { id: "s1", from: 4, to: 5, pill: "02 · Why Zama FHEVM" },
-      { id: "s2", from: 6, to: 8, pill: "03 · Live Maker Blind Quote" },
-      { id: "s3", from: 9, to: 11, pill: "04 · Constant-Time Miss (No Floor Fishing)" },
-      { id: "s4", from: 12, to: 13, pill: "05 · Atomic Midpoint & Solvency Gate" },
-      { id: "s5", from: 14, to: 17, pill: "06 · Live BscScan Proof (0 Gas Diff)" },
-      { id: "s6", from: 18, to: 19, pill: "07 · QuietDesk on BSC Testnet" },
+      { id: "s0", from: 0, to: 1, pill: "01 · The OTC Leakage Problem" },
+      { id: "s1", from: 2, to: 3, pill: "02 · Why Zama FHEVM" },
+      { id: "s2", from: 4, to: 5, pill: "03 · Live Maker Blind Quote" },
+      { id: "s3", from: 6, to: 7, pill: "04 · Constant-Time Miss (No Floor Fishing)" },
+      { id: "s4", from: 8, to: 9, pill: "05 · Atomic Midpoint & Solvency Gate" },
+      { id: "s5", from: 10, to: 11, pill: "06 · Live BscScan Proof (0 Gas Diff)" },
+      { id: "s6", from: 12, to: 13, pill: "07 · QuietDesk on BSC Testnet" },
     ];
 
     const sceneWindows = SCENE_MAP.map((s, idx) => {
@@ -377,9 +377,9 @@
       }
       document.getElementById("caption").textContent = activeLine;
 
-      // Switch simulator screenshot from hit -> grief during line 14 (index 13)
+      // Switch simulator screenshot from hit -> grief during line 10 (index 9)
       const simImg = document.getElementById("simImg");
-      if (voCues[13] && t >= voCues[13].at) {
+      if (voCues[9] && t >= voCues[9].at) {
         if (!simImg.src.includes("simulator-grief.png")) simImg.src = "../docs/shots/simulator-grief.png";
       } else {
         if (!simImg.src.includes("simulator-hit.png")) simImg.src = "../docs/shots/simulator-hit.png";

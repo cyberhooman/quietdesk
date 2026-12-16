@@ -219,14 +219,12 @@ async function main() {
   });
   console.log("   HIT  RFQ #" + hitRfqId + " live:", hitTx.hash, "gas:", hitTx.receipt.gasUsed.toString());
 
-  // 6. Decrypt BOTH receipts via Zama KMS testnet relayer
+  // 6. Decrypt BOTH receipts via Zama KMS testnet relayer (poll briefly while FHE coprocessor finalizes ciphertexts)
   console.log("6. Decrypting MISS and HIT receipts via Zama KMS testnet relayer...");
-  await taker.sdk.permits.grant([QUIET_DESK, CUSDC_MOCK, CWBNB]);
   const [mSettled, mBase, mQuote, mPrice] = await publicClient.readContract({ address: QUIET_DESK, abi: DESK_ABI, functionName: "getReceiptHandles", args: [missRfqId] });
   const [hSettled, hBase, hQuote, hPrice] = await publicClient.readContract({ address: QUIET_DESK, abi: DESK_ABI, functionName: "getReceiptHandles", args: [hitRfqId] });
 
-  const tDec = Date.now();
-  const clear = await taker.sdk.decryption.decryptValues([
+  const decryptInputs = [
     { encryptedValue: mSettled, contractAddress: QUIET_DESK },
     { encryptedValue: mBase, contractAddress: QUIET_DESK },
     { encryptedValue: mQuote, contractAddress: QUIET_DESK },
@@ -235,7 +233,20 @@ async function main() {
     { encryptedValue: hBase, contractAddress: QUIET_DESK },
     { encryptedValue: hQuote, contractAddress: QUIET_DESK },
     { encryptedValue: hPrice, contractAddress: QUIET_DESK },
-  ]);
+  ];
+
+  const tDec = Date.now();
+  let clear;
+  for (let attempt = 1; attempt <= 15; attempt++) {
+    try {
+      clear = await taker.sdk.decryption.decryptValues(decryptInputs);
+      break;
+    } catch (e) {
+      if (attempt === 15) throw e;
+      console.log(`   Waiting for Zama coprocessor/KMS (attempt ${attempt}/15): ${e?.message?.slice(0, 120)}`);
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+  }
   const decryptMs = Date.now() - tDec;
   results.decrypted = {
     decryptMs,

@@ -12,7 +12,8 @@ contracts/cache/
 contracts/broadcast/
 app/dist/
 app/.vercel/
-video/out/*.png
+video/out/
+video/vo/
 video/frames/
 __pycache__/
 .DS_Store
