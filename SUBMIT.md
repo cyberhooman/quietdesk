@@ -11,12 +11,14 @@ Track: **Zama - Confidential Onchain Finance ($10,000 cUSDT across 5 winners: 3,
   1. Open `https://quietdesk-bnb.vercel.app` and point at the live BSC Testnet parity proof (`RFQ #2` filled $12,200 = `2,067,295 gas`, `78 logs` vs `RFQ #3` missed $580 = `2,067,295 gas`, `78 logs`).
   2. Ask one concrete engineering question: *"Our single-tx blind midpoint + ERC-7984 settlement sits at 4.42M depth HCU (88.4% of the 5M depth cap). Do you expect the BSC mainnet depth cap in Q1 2027 to stay at 5M, or should we split quote-pull and base-release across a two-step settlement for extra margin?"*
 
-## Required 4 HackQuest Links
+## Required 4 HackQuest Links (ALL SUBMITTED 16 Dec 2026)
 
-1. **Project codebase (public GitHub repo):** `https://github.com/cyberhooman/quietdesk` (create repo and push `D:\code\Hackaton\bnb-privacy`)
+1. **Project codebase (public GitHub repo):** `https://github.com/cyberhooman/quietdesk`
 2. **App website (live on BSC Testnet):** `https://quietdesk-bnb.vercel.app`
-3. **Demo video (3-minute pitch, YouTube Public):** Upload `D:\code\Hackaton\bnb-privacy\video\out\quietdesk-demo.mp4` (`2:53.5` / `173.54s`, `67.9 MB`, `1920x1080` 60fps with motion blur, verified `HARD SWAPS: none` on `swapcheck.py` and `PASS` on `winners/subcheck.py` against `180s`) with custom thumbnail `D:\code\Hackaton\bnb-privacy\docs\shots\cover.png`.
-4. **X (Twitter) thread introducing QuietDesk:** Draft below (rewrite slightly into your own words before posting).
+3. **Demo video (3-minute pitch, YouTube Public):** `https://youtu.be/4TIT3FMSsSI` (`2:53.5` / `173.54s`, `67.9 MB`, `1920x1080` 60fps with motion blur, custom cover thumbnail `docs/shots/cover.png`, verified `HARD SWAPS: none` on `swapcheck.py` and `PASS` on `winners/subcheck.py` against `180s`)
+4. **X (Twitter) thread introducing QuietDesk:** `https://x.com/alphalabs_live/status/2133232349509017600` (4-post thread with `cover.png` and `hero.png`)
+5. **HackQuest Project Page:** `https://www.hackquest.io/projects/QuietDesk` (`80 — Meets Entry Standard`, submitted to `Zama — Confidential Onchain Finance`, editable until **16 Jan 2027 06:59 WIB**; connect a BSC mainnet wallet before judging to receive cUSDT if selected)
+6. **Zama Developer Workshop (Luma):** Registered (`You're In`, Tue 22 Dec 2026, 17:00 WIB) — verify your registration email on Luma so the join link arrives.
 
 ## Verified Live BSC Testnet Contracts & Transactions (Chain ID 97)
 
