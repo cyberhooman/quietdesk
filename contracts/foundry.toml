@@ -1,0 +1,20 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["node_modules"]
+test = "test"
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+cbor_metadata = false
+bytecode_hash = "none"
+
+[fuzz]
+runs = 128
+
+[fmt]
+line_length = 120
+
+[rpc_endpoints]
+bsc_testnet = "https://data-seed-prebsc-1-s1.bnbchain.org:8545"

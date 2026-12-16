@@ -1,0 +1,18 @@
+# Secrets & local keys
+.env
+.env.*
+*.key
+*_key.txt
+deployer.json
+
+# Build outputs & dependencies
+node_modules/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+app/dist/
+app/.vercel/
+video/out/*.png
+video/frames/
+__pycache__/
+.DS_Store
