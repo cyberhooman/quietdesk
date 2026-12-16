@@ -7,6 +7,7 @@ It is Tuesday afternoon on BNB Chain and Nadia, a treasury lead at a DeFi team, 
 ## Links
 
 - **Live App (BSC Testnet):** https://quietdesk-bnb.vercel.app
+- **Demo Video (3 min, 60fps):** https://youtu.be/4TIT3FMSsSI
 - **Judge Verification Guide (3 minutes):** [JUDGES.md](JUDGES.md)
 - **QuietDesk Contract (Chain ID 97):** `0xeA10ce3664546Cc95EbDAf885056A42B33F08Eeb` ([BscScan](https://testnet.bscscan.com/address/0xeA10ce3664546Cc95EbDAf885056A42B33F08Eeb))
 - **Zama cUSDCMock (Official BSC Testnet):** `0xbD875FBC6048461f703691793049Da082CeF9e78` ([BscScan](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78))
