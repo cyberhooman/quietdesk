@@ -1,30 +1,36 @@
-"""Narration for the QuietDesk 3-minute pitch video (BNB Privacy Hackathon, Zama Track).
-Targets ~162s speech + gaps = ~172s total (strictly under 180s Zama limit, >= 90% for subcheck.py)."""
+"""Narration for QuietDesk studio pitch film (BNB Privacy Hackathon, Zama Track).
+17 punchy natural-paced lines (~158s speech + scene pauses = ~174s total, <= 180s limit, >= 162s subcheck floor).
+Zero atempo stretching: every WordBoundary timestamp in vo.json is millisecond-exact."""
 import asyncio, json, os, subprocess
 import edge_tts
 
-VOICE, RATE, PITCH = "en-US-AndrewMultilingualNeural", "+8%", "-2Hz"
+VOICE, RATE, PITCH = "en-US-AndrewMultilingualNeural", "+6%", "-2Hz"
 LINES = [
-    # Scene 0 (0-22s): Nadia in a moment + the one change
-    "It is Tuesday afternoon on BNB Chain and Nadia, a DeFi treasury lead, needs to sell fifty BNB for USDC. A public pool gets sandwiched by MEV bots, and an OTC chat leaks her floor price.",
-    "With QuietDesk, Nadia and a buyer settle at their hidden midpoint in one BSC transaction, and a missed bid looks bit-for-bit identical to a filled trade on BscScan.",
-    # Scene 1 (22-46s): Why Zama FHEVM, not ZK alone
-    "This is QuietDesk, a constant-time blind OTC desk built on BNB Smart Chain Testnet with Zama FHE and ERC-7984 confidential tokens.",
-    "Zero-knowledge proofs let one person prove a fact about their own secret. Zama FHE lets our contract compute a joint clearing price over two strangers' encrypted limits at once, with no matching server.",
-    # Scene 2 (46-70s): Live Maker Quote on Chain 97
-    "Here is the live flow on BSC Testnet. Nadia wraps test WBNB into confidential cWBNB and encrypts four bounds in one Zama WASM proof: fifty in escrow, size five to thirty, and a hidden six hundred dollar floor.",
-    "QuietDesk pulls real ERC-7984 tokens into escrow and credits only the encrypted handle that actually moved, so an underfunded maker can never fake inventory.",
-    # Scene 3 (70-94s): Blind Miss / Floor Fishing Blocked
+    # S1 (Paper, 0-21s): Nadia in a moment + BEFORE -> AFTER in the first 20 seconds
+    "It is Tuesday afternoon on BNB Chain. Nadia needs to sell fifty BNB for USDC. A public pool gets sandwiched by MEV bots, and an OTC chat leaks her floor.",
+    "With QuietDesk, Nadia and a buyer settle at their hidden midpoint in one BSC transaction, and a missed bid looks identical to a filled trade on BscScan.",
+    # S2 (Dark, WIPE 1): Title Card
+    "This is QuietDesk, a blind OTC desk on BSC Testnet built with Zama FHE and ERC-7984.",
+    # S3 (Paper): Why Zama FHEVM, not ZK alone
+    "Zero-knowledge proofs let one person prove a fact about their own secret.",
+    "Matching two strangers' private limits requires Zama FHE, computing the clearing midpoint over both ciphertexts on chain with zero matching server.",
+    # S4 (Dark, WIPE 2): Step 1 - Live Maker Blind Quote on BSC Testnet
+    "Here is the live flow. Nadia wraps WBNB into cWBNB and encrypts four bounds in one Zama proof.",
+    "Fifty in escrow, size five to thirty, six hundred dollar floor. QuietDesk credits only the handle that actually moved.",
+    # S5 (Paper): Step 2 - Blind Miss / Floor Fishing Blocked
     "Next, a taker wraps Zama's official cUSDC mock and tries to fish Nadia's floor with an encrypted five hundred eighty dollar bid.",
-    "Instead of reverting, QuietDesk runs the full FHE circuit and executes two encrypted zero transfers. Zero tokens move, and Nadia's six hundred dollar floor never leaks.",
-    # Scene 4 (94-122s): Crossing Hit & Anti-Grief Solvency Gate
-    "Now the taker bids six hundred twenty dollars for twenty cWBNB. In one transaction, FHE checks bounds, computes the overflow-free midpoint of six hundred ten dollars with a one-bit shift, and pulls twelve thousand two hundred cUSDC directly to Nadia.",
-    "Right after that transfer, QuietDesk checks whether the returned encrypted amount is greater than zero. If the taker was broke, ERC-7984 moves zero, the solvency gate catches it, and Nadia's escrow stays untouched.",
-    # Scene 5 (122-154s): Live BscScan Proof + Zama KMS + Selective Audit
-    "Look at the two real BscScan Testnet receipts side by side. Both the filled twelve thousand two hundred dollar trade and the missed five hundred eighty dollar bid used the exact same two million sixty-seven thousand two hundred ninety-five gas, seventy-eight logs, zero event bytes, and six point five four million HCU.",
-    "Only Nadia and the taker can sign a scoped EIP-712 permit to decrypt their receipt through Zama KMS, which returned both receipts in twelve point eight seconds on live testnet. When Nadia needs compliance proof, grantAuditAccess opens one receipt to an auditor while keeping her floor locked.",
-    # Scene 6 (154-174s): Tests, Honest Limits, Close
-    "All nine Foundry tests and one hundred twenty-eight fuzz runs pass, with zero HCU variance across twenty mixed hits and misses. Wallet addresses and timestamps stay public on chain, and mock tokens run on testnet until Zama reaches BNB mainnet.",
+    "Instead of reverting, QuietDesk runs the full circuit with two encrypted zero transfers. Zero tokens move, and Nadia's floor never leaks.",
+    # S6 (Dark, WIPE 3): Step 3 - Crossing Hit & Anti-Grief Solvency Guard
+    "Now the taker bids six hundred twenty for twenty cWBNB. FHE computes the six hundred ten midpoint with a bit shift and pulls twelve thousand two hundred cUSDC.",
+    "Next, QuietDesk checks if the paid handle is above zero. A broke taker transfers zero, the solvency gate catches it, and Nadia keeps her escrow.",
+    # S7 (Paper): Live BscScan Gas & Log Parity Proof
+    "Look at both live BSC Testnet receipts. The filled twelve thousand two hundred dollar trade and the missed five hundred eighty dollar bid used the exact same two million sixty-seven thousand two hundred ninety-five gas.",
+    "Seventy-eight logs each. Zero event data bytes. Six point five four million HCU. Zero difference on BscScan.",
+    # S8 (Dark): Zama KMS EIP-712 Decryption + Selective Audit
+    "Only Nadia and the taker sign a scoped EIP-712 permit to decrypt via Zama KMS, returning both receipts in twelve point eight seconds.",
+    "For tax or compliance proof, grantAuditAccess opens one single receipt to an auditor while keeping Nadia's six hundred dollar floor locked.",
+    # S9 (Paper -> Dark End Card, WIPE 4): Foundry Proof, Honest Limits, Close
+    "All nine Foundry tests and one hundred twenty-eight fuzz runs pass with zero HCU variance across twenty mixed RFQs. Addresses stay public, and mocks run on testnet until Zama mainnet.",
     "QuietDesk. Trade OTC on BNB Chain without showing prices. Try it live at quietdesk-bnb.vercel.app.",
 ]
 
@@ -32,10 +38,10 @@ LINES = [
 async def synth(sem, i, text):
     f = f"vo/L{i:02d}.mp3"
     cache = f"vo/L{i:02d}.json"
-    if os.path.exists(cache):
+    if os.path.exists(cache) and os.path.exists(f):
         try:
             c = json.load(open(cache))
-            if c.get("text") == text and c.get("rate") == RATE:
+            if c.get("text") == text and c.get("rate") == RATE and c.get("voice") == VOICE:
                 return c
         except Exception:
             pass
@@ -67,9 +73,9 @@ async def synth(sem, i, text):
                 text=True,
             ).stdout
         )
-        rec = dict(id=i, file=f, text=text, rate=RATE, dur=round(d, 3), words=words)
+        rec = dict(id=i, voice=VOICE, file=f, text=text, rate=RATE, dur=round(d, 3), words=words)
         json.dump(rec, open(cache, "w"))
-        print(f"L{i:02d} {d:5.2f}s  {text[:64]}", flush=True)
+        print(f"L{i:02d} {d:5.2f}s  {text[:66]}", flush=True)
         return rec
 
 
@@ -80,7 +86,8 @@ async def main():
     out.sort(key=lambda x: x["id"])
     json.dump(out, open("vo/vo.json", "w"), indent=1)
     open("vo/vo.js", "w").write("window.VO = " + json.dumps(out) + ";\n")
-    print("total speech", round(sum(o["dur"] for o in out), 1), "s", flush=True)
+    tot = sum(o["dur"] for o in out)
+    print(f"total speech {tot:.2f}s across {len(out)} lines", flush=True)
 
 
 asyncio.run(main())

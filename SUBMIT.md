@@ -15,7 +15,7 @@ Track: **Zama - Confidential Onchain Finance ($10,000 cUSDT across 5 winners: 3,
 
 1. **Project codebase (public GitHub repo):** `https://github.com/cyberhooman/quietdesk` (create repo and push `D:\code\Hackaton\bnb-privacy`)
 2. **App website (live on BSC Testnet):** `https://quietdesk-bnb.vercel.app`
-3. **Demo video (3-minute pitch, YouTube Public):** Upload `D:\code\Hackaton\bnb-privacy\video\out\quietdesk-demo.mp4` (`2:55.7` / `175.70s`, `14.6 MB`, `1920x1080` 30fps, verified `PASS` on `winners/subcheck.py` against `180s`) with custom thumbnail `D:\code\Hackaton\bnb-privacy\docs\shots\cover.png`.
+3. **Demo video (3-minute pitch, YouTube Public):** Upload `D:\code\Hackaton\bnb-privacy\video\out\quietdesk-demo.mp4` (`2:53.5` / `173.54s`, `67.9 MB`, `1920x1080` 60fps with motion blur, verified `HARD SWAPS: none` on `swapcheck.py` and `PASS` on `winners/subcheck.py` against `180s`) with custom thumbnail `D:\code\Hackaton\bnb-privacy\docs\shots\cover.png`.
 4. **X (Twitter) thread introducing QuietDesk:** Draft below (rewrite slightly into your own words before posting).
 
 ## Verified Live BSC Testnet Contracts & Transactions (Chain ID 97)
