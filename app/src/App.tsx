@@ -63,8 +63,8 @@ export function App() {
 
             <div className="metrics-strip">
               <div className="metric-card">
-                <div className="metric-value emerald">0 HCU</div>
-                <div className="metric-label">Hit vs miss variance across 20 RFQs</div>
+                <div className="metric-value emerald">0 gas</div>
+                <div className="metric-label">Live BSC hit vs miss diff (2,067,295 == 2,067,295)</div>
               </div>
               <div className="metric-card">
                 <div className="metric-value">
@@ -74,7 +74,7 @@ export function App() {
               </div>
               <div className="metric-card">
                 <div className="metric-value">1 tx</div>
-                <div className="metric-label">Atomic ERC-7984 midpoint fill</div>
+                <div className="metric-label">Atomic cUSDC fill (5.1s confirm)</div>
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@ export function App() {
             <div className="panel panel-dark">
               <div className="panel-header">
                 <span className="panel-title">
-                  <EyeOff size={15} /> Public Chain View (What BscScan Sees)
+                  <EyeOff size={15} /> Public Chain View (Live on BSC Testnet)
                 </span>
                 <span className="badge badge-dark">Hit == Miss</span>
               </div>
@@ -92,20 +92,38 @@ export function App() {
                 <thead>
                   <tr>
                     <th>Observed Field</th>
-                    <th>RFQ #1 (Filled $12,200)</th>
-                    <th>RFQ #2 (Missed $595 Bid)</th>
+                    <th>
+                      <a
+                        href={`${BSCSCAN_BASE}/tx/0x77923c3a7d8fa20cbed07e7039b6fb74f8339f85e4fae31941f85eb5b592ca0b`}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ textDecoration: "underline" }}
+                      >
+                        RFQ #2 (Filled $12,200)
+                      </a>
+                    </th>
+                    <th>
+                      <a
+                        href={`${BSCSCAN_BASE}/tx/0xa83871585921d9eda149bd094d1b961fb4b4fc7c125a6b0cc2af9f3894cb8a5f`}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ textDecoration: "underline" }}
+                      >
+                        RFQ #3 (Missed $580)
+                      </a>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Event Log</td>
-                    <td className="mono">RfqEvaluated (0 B data)</td>
-                    <td className="mono">RfqEvaluated (0 B data)</td>
+                    <td>Live BSC Gas Used</td>
+                    <td className="mono">2,067,295 gas</td>
+                    <td className="mono">2,067,295 gas</td>
                   </tr>
                   <tr>
-                    <td>ERC-7984 Transfers</td>
-                    <td className="mono">2 encrypted handles</td>
-                    <td className="mono">2 encrypted handles</td>
+                    <td>On-Chain Log Count</td>
+                    <td className="mono">78 logs (0 B data)</td>
+                    <td className="mono">78 logs (0 B data)</td>
                   </tr>
                   <tr>
                     <td>FHE Complexity</td>
@@ -120,15 +138,16 @@ export function App() {
                 </tbody>
               </table>
               <p className="panel-note">
-                MEV bots cannot front-run a block trade and counterparties cannot fish your floor price. Both outcomes
-                run the exact same constant-time FHE circuit.
+                Click either live BscScan transaction hash above. MEV bots cannot front-run a block trade and
+                counterparties cannot fish your floor price because both outcomes execute the exact same constant-time
+                FHE circuit.
               </p>
             </div>
 
             <div className="panel">
               <div className="panel-header">
                 <span className="panel-title">
-                  <Eye size={15} /> Private Counterparty View (EIP-712 Permit)
+                  <Eye size={15} /> Private Counterparty View (Zama KMS Decrypt)
                 </span>
                 <span className="badge badge-emerald">ACL Enforced</span>
               </div>
@@ -136,8 +155,8 @@ export function App() {
                 <thead>
                   <tr>
                     <th>Receipt Field</th>
-                    <th>RFQ #1 (Crossed)</th>
-                    <th>RFQ #2 (Missed)</th>
+                    <th>RFQ #2 (Crossed)</th>
+                    <th>RFQ #3 (Missed)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -168,8 +187,9 @@ export function App() {
                 </tbody>
               </table>
               <p className="panel-note">
-                Need tax or compliance proof? Either party calls <span className="mono">grantAuditAccess(rfqId, auditor)</span>{" "}
-                to disclose one settled receipt while keeping the reserve floor unreadable.
+                Need tax or compliance proof? Either party calls{" "}
+                <span className="mono">grantAuditAccess(rfqId, auditor)</span> to disclose one settled receipt while
+                keeping the reserve floor unreadable.
               </p>
             </div>
           </div>

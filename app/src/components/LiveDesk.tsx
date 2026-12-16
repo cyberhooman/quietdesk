@@ -184,17 +184,22 @@ export function LiveDesk() {
           }),
         ]);
         setNextRfq(nr);
-        const list: QuoteSummary[] = [];
+        const ids: bigint[] = [];
         const start = nq > 10n ? nq - 10n : 1n;
         for (let id = nq - 1n; id >= start && id >= 1n; id--) {
-          const [maker, baseToken, quoteToken, expiry, active] = await publicClient.readContract({
-            address: ADDRESSES.quietDesk,
-            abi: QUIET_DESK_ABI,
-            functionName: "getQuoteMeta",
-            args: [id],
-          });
-          list.push({ id, maker, baseToken, quoteToken, expiry, active });
+          ids.push(id);
         }
+        const list = await Promise.all(
+          ids.map(async (id) => {
+            const [maker, baseToken, quoteToken, expiry, active] = await publicClient.readContract({
+              address: ADDRESSES.quietDesk,
+              abi: QUIET_DESK_ABI,
+              functionName: "getQuoteMeta",
+              args: [id],
+            });
+            return { id, maker, baseToken, quoteToken, expiry, active };
+          }),
+        );
         setQuotes(list);
         if (list.length > 0 && selectedQuoteId === "1") {
           setSelectedQuoteId(list[0].id.toString());

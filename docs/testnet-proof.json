@@ -1,0 +1,85 @@
+{
+  "network": "BSC Testnet (Chain ID 97)",
+  "timestamp": "2026-12-16T09:50:09.146Z",
+  "contracts": {
+    "WBNB_MOCK": "0xD3068228E548E0234c7654971233d95fda0C4c0b",
+    "CWBNB": "0x36A33a7F54f13D318Aa9BC04c3f222CF4fA6163E",
+    "USDC_MOCK": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+    "CUSDC_MOCK": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+    "QUIET_DESK": "0xeA10ce3664546Cc95EbDAf885056A42B33F08Eeb"
+  },
+  "maker": "0xbC95B64250240C8A89706c8e286A9b1B75a6F6c1",
+  "taker": "0x04beb461F60aDFe9934Ba1AFee0278E0d0d88a85",
+  "txs": [
+    {
+      "step": "wrap_cwbnb",
+      "hash": "0x7ca32b43a8e12143d65297b8cb89b599b6969163c933e0eb905a6a7115b64a77",
+      "gasUsed": "358504",
+      "ms": 1293
+    },
+    {
+      "step": "wrap_cusdc",
+      "hash": "0x10643dd1472fdd7826d7245bd664e49b99ffb186994d29954cd33288c8585951",
+      "gasUsed": "374973",
+      "ms": 4875
+    },
+    {
+      "step": "create_quote",
+      "quoteId": "1",
+      "hash": "0x14d8503949f67be5eb276e03a0b846abd0a667e62ee42105ef2ef009a3f24737",
+      "gasUsed": "1121821",
+      "encryptMs": 13639,
+      "confirmMs": 1191
+    },
+    {
+      "step": "rfq_miss",
+      "rfqId": "1",
+      "hash": "0x23b4377c06615ef442965264aa15a194ad7cf49a1b0058371fd39738e5eaf3b5",
+      "gasUsed": "2116529",
+      "confirmMs": 5029,
+      "eventDataBytes": 0,
+      "logCount": 80
+    },
+    {
+      "step": "rfq_hit",
+      "rfqId": "2",
+      "hash": "0x77923c3a7d8fa20cbed07e7039b6fb74f8339f85e4fae31941f85eb5b592ca0b",
+      "gasUsed": "2067295",
+      "encryptMs": 4455,
+      "confirmMs": 5083,
+      "eventDataBytes": 0,
+      "logCount": 78
+    },
+    {
+      "step": "grant_audit",
+      "rfqId": "2",
+      "auditor": "0x000000000000000000000000000000000000dEaD",
+      "hash": "0x1c3629fad331739315c85474df8180200cca53fb3afab4d3f525031deef2038a",
+      "gasUsed": "177685"
+    },
+    {
+      "step": "rfq_miss_warm",
+      "rfqId": "3",
+      "hash": "0xa83871585921d9eda149bd094d1b961fb4b4fc7c125a6b0cc2af9f3894cb8a5f",
+      "gasUsed": "2067295",
+      "confirmMs": 5131,
+      "eventDataBytes": 0,
+      "logCount": 78
+    }
+  ],
+  "decrypted": {
+    "decryptMs": 12761,
+    "miss": {
+      "settled": false,
+      "fillBase": "0",
+      "fillQuote": "0",
+      "clearPrice": "0"
+    },
+    "hit": {
+      "settled": true,
+      "fillBase": "20000000",
+      "fillQuote": "12200000000",
+      "clearPrice": "610000000"
+    }
+  }
+}

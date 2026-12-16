@@ -83,7 +83,7 @@ await page.evaluate(() => {
   const btn = [...document.querySelectorAll("button")].find((b) => b.textContent?.includes("Live BSC Testnet Desk"));
   if (btn) btn.click();
 });
-await new Promise((r) => setTimeout(r, 400));
+await new Promise((r) => setTimeout(r, 2500));
 await page.screenshot({ path: path.join(shotsDir, "live-desk.png") });
 
 // 5. Threat Model & Proof tab

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuietDesk Cover</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px; height: 900px; overflow: hidden;
+      background: #F6F5F0; color: #121417; font-family: 'Inter', sans-serif;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 64px 76px;
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .mark {
+      width: 48px; height: 48px; border-radius: 10px; background: #111317; color: #F6F5F0;
+      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px;
+    }
+    .bname { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600;
+      color: #0F7B55; background: #E6F4EE; border: 1px solid #B7E4D3;
+      padding: 8px 18px; border-radius: 999px;
+    }
+    .mid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+      font-size: 98px; line-height: 0.96; letter-spacing: -0.025em; margin-bottom: 24px;
+    }
+    .sub { font-size: 23px; color: #4A4F57; line-height: 1.45; max-width: 680px; margin-bottom: 34px; }
+    .stats { display: flex; gap: 18px; }
+    .stat {
+      background: #FFFFFF; border: 1.5px solid #DEDAD0; border-radius: 14px;
+      padding: 18px 24px; min-width: 196px;
+    }
+    .stat .val { font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 700; }
+    .stat .val.em { color: #0F7B55; }
+    .stat .lbl { font-size: 14px; color: #555961; margin-top: 4px; font-weight: 500; }
+    .compare { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      border-radius: 16px; padding: 26px 30px; border: 1.5px solid #DEDAD0; background: #FFFFFF;
+    }
+    .card.dark { background: #111317; color: #F1F3F5; border-color: #2A2F38; }
+    .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #DEDAD0; }
+    .card.dark .ch { border-bottom-color: #2A2F38; }
+    .ct { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+    .tag.d { background: #232833; color: #CBD5E1; border: 1px solid #353D4B; }
+    .tag.e { background: #E6F4EE; color: #0F7B55; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid #EBE8E0; }
+    .card.dark th, .card.dark td { border-bottom-color: #232833; }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280; text-transform: uppercase; }
+    .card.dark th { color: #8E98A8; }
+    td.m { font-family: 'JetBrains Mono', monospace; font-size: 15px; }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: #0F7B55; font-weight: 700; }
+    .no { color: #B42318; font-weight: 700; }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #555961;
+      border-top: 1px solid #DEDAD0; padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <div class="mark">QD</div>
+      <div class="bname">QuietDesk</div>
+    </div>
+    <div class="pill">BNB Smart Chain Testnet (97) · Zama FHEVM · ERC-7984 cUSDC</div>
+  </div>
+
+  <div class="mid">
+    <div>
+      <h1>Trade OTC without showing prices.</h1>
+      <p class="sub">Two parties submit encrypted limits on BNB Chain. Zama FHE clears the exact midpoint in one atomic transaction, and a missed RFQ looks identical to a filled trade on BscScan.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="val em">0 gas</div>
+          <div class="lbl">Hit vs miss diff on BSC</div>
+        </div>
+        <div class="stat">
+          <div class="val">6.54M</div>
+          <div class="lbl">Tx HCU (32.7% cap)</div>
+        </div>
+        <div class="stat">
+          <div class="val">1 tx</div>
+          <div class="lbl">Atomic cUSDC fill</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="card dark">
+        <div class="ch">
+          <span class="ct">Live on BscScan Testnet</span>
+          <span class="tag d">Hit == Miss</span>
+        </div>
+        <table>
+          <thead><tr><th>Field</th><th>RFQ #2 (Filled $12.2k)</th><th>RFQ #3 (Missed $580)</th></tr></thead>
+          <tbody>
+            <tr><td>BSC Gas Used</td><td class="m">2,067,295 gas</td><td class="m">2,067,295 gas</td></tr>
+            <tr><td>Event Logs</td><td class="m">78 logs (0 B data)</td><td class="m">78 logs (0 B data)</td></tr>
+            <tr><td>FHE Cost</td><td class="m">6,544,224 HCU</td><td class="m">6,544,224 HCU</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="ch">
+          <span class="ct">Counterparty Decrypt (Zama KMS)</span>
+          <span class="tag e">ACL Enforced</span>
+        </div>
+        <table>
+          <thead><tr><th>Receipt</th><th>RFQ #2 (Crossed)</th><th>RFQ #3 (Missed)</th></tr></thead>
+          <tbody>
+            <tr><td>Settled</td><td class="m yes">YES</td><td class="m no">NO (0 moved)</td></tr>
+            <tr><td>Midpoint</td><td class="m">$610.00 cUSDC</td><td class="m">$0.00</td></tr>
+            <tr><td>Delivered</td><td class="m">20.00 cWBNB</td><td class="m">0.00 cWBNB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Constant-Time Blind Midpoint OTC Desk · Selective Per-Trade Audit Disclosure</span>
+    <span>QuietDesk 0xeA10...8Eeb · Zama cUSDCMock 0xbD87...9e78</span>
+  </div>
+</body>
+</html>
